@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Órbita MAB</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Órbita">
+<meta name="theme-color" content="#0b0908">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html,body{margin:0;height:100%;background:#0b0908;overflow:hidden}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#0b0908}
+#splash{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a1405,#0b0908 70%);transition:opacity .5s;z-index:2;font:600 20px system-ui,sans-serif;color:#f6f1ee}
+#splash.out{opacity:0;pointer-events:none}
+.orb{width:170px;height:170px;margin:0 auto;animation:orbf 5s ease-in-out infinite}
+.orb .spin{animation:orbs 12s linear infinite}
+@keyframes orbs{to{transform:translateX(-76px)}}
+@keyframes orbf{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div style="text-align:center"><div class="orb" aria-label="Logo Órbita MAB"><svg viewBox="-100 -100 200 200" width="170" height="170">
+<defs>
+<radialGradient id="og" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb070"/><stop offset=".45" stop-color="#ff6a26"/><stop offset="1" stop-color="#a82a05"/></radialGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="oc"><circle r="38"/></clipPath>
+<path id="p1" d="M-80,0a80,26 0 1,0 160,0a80,26 0 1,0 -160,0"/>
+</defs>
+<circle r="46" fill="#ff5a1f" opacity=".25" filter="url(#gl)"/>
+<circle r="38" fill="url(#og)"/>
+<g clip-path="url(#oc)" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2">
+<g class="spin"><ellipse rx="14" ry="38"/><ellipse rx="28" ry="38"/><line y1="-38" y2="38"/><ellipse rx="14" ry="38" transform="translate(76)"/><ellipse rx="28" ry="38" transform="translate(76)"/><line x1="76" x2="76" y1="-38" y2="38"/><ellipse rx="14" ry="38" transform="translate(-76)"/><ellipse rx="28" ry="38" transform="translate(-76)"/><line x1="-76" x2="-76" y1="-38" y2="38"/></g>
+<line x1="-38" x2="38"/><path d="M-36,-13h72M-36,13h72M-28,-26h56M-28,26h56"/>
+</g>
+<g fill="none" stroke="#ff9a52" stroke-width="1.6" stroke-opacity=".8">
+<use href="#p1"/><use href="#p1" transform="rotate(60)"/><use href="#p1" transform="rotate(-60)"/>
+</g>
+<g filter="url(#gl)" fill="#fff">
+<circle r="4.5"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<g transform="rotate(60)"><circle r="4.5"><animateMotion dur="4s" begin="-1s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle></g>
+<g transform="rotate(-60)"><circle r="4.5"><animateMotion dur="3.5s" begin="-2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle></g>
+</g>
+</svg></div>
+<p>ÓRBITA <span style="color:#ff8a3d">MAB</span></p></div></div>
+<iframe id="app" title="Órbita MAB" src="https://script.google.com/macros/s/AKfycbwue_1f7E2-itPauW_sDl7WyHdgAIKWmGVRd-NayjcVDrT250h7kLrjpRiDc-vjRvVC/exec" allow="clipboard-write"></iframe>
+<script>
+document.getElementById('app').addEventListener('load',function(){setTimeout(function(){document.getElementById('splash').classList.add('out')},600)});
+setTimeout(function(){document.getElementById('splash').classList.add('out')},8000);
+</script>
+</body>
+</html>
